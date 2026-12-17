@@ -1,0 +1,15 @@
+{
+  "$comment": "Companion skills study-forge can call. Single source of truth for install-companions.* and check.mjs. tier: core = installed by default, optional = only with --all or --only.",
+  "companions": [
+    { "name": "visual-explainer", "tier": "core", "repo": "https://github.com/nicobailon/visual-explainer", "path": "plugins/visual-explainer", "license": "MIT", "needs": "Node", "role": "Default lesson pages: figure-first HTML explainers, slides" },
+    { "name": "seecode", "tier": "core", "repo": "https://github.com/Aryanutkarsh/seecode", "path": "skills/seecode", "license": "MIT", "needs": "Node 20+", "role": "45 diagram types from a JSON spec; Mermaid/PlantUML/draw.io import; code scans" },
+    { "name": "grilling", "tier": "core", "repo": "https://github.com/mattpocock/skills", "path": "skills/productivity/grilling", "license": "MIT", "needs": "-", "role": "Round-based interview used in Intake and Apply" },
+    { "name": "excalidraw-diagram", "tier": "optional", "repo": "https://github.com/coleam00/excalidraw-diagram-skill", "path": ".", "license": "see upstream", "needs": "uv + Playwright Chromium for self-check renders", "role": "Editable whiteboard concept maps" },
+    { "name": "ian-xiaohei-illustrations", "tier": "optional", "repo": "https://github.com/helloianneo/ian-xiaohei-illustrations", "path": "ian-xiaohei-illustrations", "license": "MIT", "needs": "An image-generation tool", "role": "Hand-drawn Chinese metaphor illustrations" },
+    { "name": "teardown", "tier": "optional", "repo": "https://github.com/elvarofficial/teardown", "path": ".", "license": "MIT", "needs": "Node 20+, npm install, Playwright Chromium", "role": "Interactive 3D simulators of real machines" },
+    { "name": "anatomy", "tier": "optional", "repo": "https://github.com/wheresryan22/anatomy", "path": ".", "license": "MIT", "needs": "Node 20.10+, Chrome", "role": "Premium isometric metaphor figures (slow)" }
+  ],
+  "plugins": [
+    { "name": "understand-anything", "marketplace": "KnowifyLab/Understand-Anything", "license": "MIT", "role": "Knowledge graphs of codebases and markdown wikis", "note": "Installs hooks, including a daily update check (UA_NO_UPDATE_CHECK=1 disables it)" }
+  ]
+}

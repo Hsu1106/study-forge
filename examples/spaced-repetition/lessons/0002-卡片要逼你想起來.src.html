@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant" data-register="paper">
+<head>
+<title>卡片要逼你想起來</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-4); }
+.card { border: 1px solid var(--border-bright); border-radius: var(--r-2); padding: var(--s-3); background: var(--bg); }
+.card h3 { margin: var(--s-2) 0; font-size: var(--t-body); }
+.face { border: 1px dashed var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); margin: var(--s-2) 0; font-size: var(--t-small); min-height: 3.2em; }
+.face .lab { display: block; color: var(--text-dim); font-size: var(--t-label); }
+.face b { font-size: var(--t-body); }
+.why { font-size: var(--t-small); color: var(--text-dim); margin: 0; }
+.rule { font-size: var(--t-h3); line-height: 1.5; }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">第 2 課 · O2</p>
+    <h1>看到答案才覺得懂的卡，等於沒考</h1>
+    <p class="lead">讀完這頁，你能<b>判斷一張單字卡是在逼你「想起來」還是只讓你「認得」</b>，並把一張壞卡改好。</p>
+    <p class="meta">小陳的多益單字計畫 · 資料：Wikipedia S1、S4 · 約 4 分鐘</p>
+  </header>
+
+  <figure>
+    <div class="cards">
+      <div class="case card" data-st="risk"><span class="chip risk">辨認</span><h3>A 兩面都寫在正面</h3>
+        <div class="face"><span class="lab">正面</span><b>postpone</b> 延期</div>
+        <p class="why">答案一直在眼前，沒有任何提取。</p></div>
+      <div class="case card" data-st="warn"><span class="chip warn">辨認為主</span><h3>B 四選一</h3>
+        <div class="face"><span class="lab">正面</span><b>postpone</b>：(1) 取消 (2) 延期 (3) 參加 (4) 提前</div>
+        <p class="why">從選項裡認出答案，比自己說出來容易。</p></div>
+      <div class="case card" data-st="warn"><span class="chip warn">提示太多</span><h3>C 克漏字＋首字母</h3>
+        <div class="face"><span class="lab">正面</span>The meeting was p______ because of the storm.</div>
+        <p class="why">起步可以，但提示太多，長期反而記不牢。</p></div>
+      <div class="case card" data-st="ok"><span class="chip ok">回想</span><h3>D 英 → 中</h3>
+        <div class="face"><span class="lab">正面</span><b>postpone</b></div>
+        <div class="face"><span class="lab">背面</span>延期、延後</div>
+        <p class="why">先自己想意思，再翻面對答案。</p></div>
+      <div class="case card" data-st="ok"><span class="chip ok">回想（更難）</span><h3>E 中 → 英</h3>
+        <div class="face"><span class="lab">正面</span>延期（會議、活動）</div>
+        <div class="face"><span class="lab">背面</span><b>postpone</b></div>
+        <p class="why">要自己拼出英文，最費力，也最接近寫作和口說。</p></div>
+    </div>
+    <figcaption><span class="fig-n"></span>答案藏在背面、要先自己想的卡（D、E）才是提取練習；A 根本沒考，B 和 C 給了太多線索。依據：S4 § Test format。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">為什麼</p>
+    <h2>能「認出來」比能「說出來」容易很多</h2>
+    <ul>
+      <li><b>辨認</b>：看到答案時覺得眼熟。A、B 都是。</li>
+      <li><b>回想</b>：沒有答案時自己把它叫出來。D、E 是。</li>
+    </ul>
+    <p>研究發現，自己考自己比重讀、畫重點這類「辨認」更有效（S4）；簡答比選擇題效果好；提示給太多，當下答得出來，長期卻記不牢，因為你沒花到力氣（S4 § Test format）。</p>
+    <p>你昨天在遷移題說室友「翻一下確認還認得」。<b>「還認得」就是辨認</b>：那張卡對他來說像卡片 A。</p>
+  </section>
+
+  <figure class="ve-steps">
+    <ve-flow label="正確的翻卡流程：看正面、先自己說出答案、翻面、對答案、回報難度。">
+      <ve-node id="see" at="1 1" data-s="1">看正面</ve-node>
+      <ve-node id="say" at="2 1" key data-s="2">先說出答案</ve-node>
+      <ve-node id="flip" at="3 1" data-s="3">翻到背面</ve-node>
+      <ve-node id="check" at="3 2" data-s="4">對答案</ve-node>
+      <ve-node id="rate" at="2 2" data-s="5">回報難度</ve-node>
+      <ve-edge from="see" to="say" label="蓋住背面" data-s="2"/>
+      <ve-edge from="say" to="flip" label="說完才翻" hot data-s="3"/>
+      <ve-edge from="flip" to="check" label="回饋" data-s="4"/>
+      <ve-edge from="check" to="rate" label="誠實評分" data-s="5"/>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/5">只看正面，背面完全蓋住。</li>
+        <li data-n="2/5">在心裡（最好說出聲）講出答案。這一步才是提取。</li>
+        <li data-n="3/5">講完才翻面。想不出來也要先試，失敗的嘗試也有幫助（S4）。</li>
+        <li data-n="4/5">對答案就是回饋：答錯的提取，要有回饋才會變成學習（S1、S4）。</li>
+        <li data-n="5/5">照實回報難度，軟體才排得準下一次（S1 § Software）。</li>
+      </ol>
+      <button type="button" data-go="-1" aria-label="上一步">‹</button>
+      <button type="button" data-play aria-label="播放">▶</button>
+      <input type="range" aria-label="步驟">
+      <button type="button" data-go="1" aria-label="下一步">›</button>
+    </div>
+    <figcaption><span class="fig-n"></span>關鍵在第 2 步：先說出答案再翻面。跳過它，D 卡也會退化成 A 卡。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">記住這一句</p>
+    <p class="rule">卡片的價值不在寫了什麼，而在<b>翻面之前你有沒有用力想</b>。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">自我檢查</p>
+    <h2>把這張壞卡改好</h2>
+    <p>你同學的卡片正面寫著：「<b>reimburse</b> — 報銷、償還（例：The company will reimburse your travel expenses.）」。這張是哪一種？怎麼改？</p>
+    <details>
+      <summary>答案</summary>
+      <p>這是 A 型：答案和單字都在正面，只能辨認。改法：正面只留「reimburse」或例句挖空「The company will ______ your travel expenses.」（不給首字母），背面寫「報銷、償還」。想再難一點，加一張反向卡：正面「報銷（公司付錢）」，背面「reimburse」。</p>
+    </details>
+  </section>
+
+  <section>
+    <p class="ve-label caps">下一步</p>
+    <p>延伸閱讀：Wikipedia〈Testing effect〉的 <a href="https://en.wikipedia.org/wiki/Testing_effect#Test_format">Test format</a> 一節。上一課：<a href="0001-很熟不等於記得牢.html">很熟，不等於記得牢</a>。</p>
+    <p>有任何一句看不懂，直接問我。</p>
+  </section>
+
+  <section class="sources" aria-label="資料來源">
+    <p class="ve-label caps">資料來源</p>
+    <p>S1 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">Spaced repetition</a>（rev 1383252775）· S4 <a href="https://en.wikipedia.org/wiki/Testing_effect">Testing effect</a>（rev 1386002470）· Wikipedia，CC BY-SA 4.0</p>
+  </section>
+</main></body>
+</html>

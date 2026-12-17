@@ -1,0 +1,11 @@
+{
+  "name": "study-forge",
+  "owner": { "name": "Hsu1106" },
+  "plugins": [
+    {
+      "name": "study-forge",
+      "source": "./",
+      "description": "Turn any study material into a full learning workflow with visual lessons, Socratic tutoring and mastery gates."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "study-forge",
+  "version": "0.1.0",
+  "description": "Turn any study material into a full learning workflow: mission, knowledge map, learning path, visual lessons, Socratic tutoring with mastery gates, flashcards and exams, transfer and grilling.",
+  "author": { "name": "Hsu1106" },
+  "homepage": "https://github.com/Hsu1106/study-forge",
+  "repository": "https://github.com/Hsu1106/study-forge",
+  "license": "MIT",
+  "keywords": ["learning", "tutor", "socratic", "study", "flashcards", "visual-explainer", "education"]
+}

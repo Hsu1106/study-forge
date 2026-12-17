@@ -1,0 +1,24 @@
+{
+  "type": "state",
+  "lang": "zh-TW",
+  "eyebrow": "第 3 課 · O3",
+  "title": "萊特納系統：答錯的卡回到最常看的那一盒",
+  "subtitle": "三盒範例（Wikipedia〈Leitner system〉§ Three boxes）",
+  "caption": "答對往右移、隔更久才看；在第 2、3 盒答錯，一律退回第 1 盒，每天看。",
+  "motion": "trace",
+  "nodes": [
+    {"id": "s", "shape": "start", "row": 0, "col": 0},
+    {"id": "b1", "label": "第 1 盒", "sub": "每天", "row": 0, "col": 1},
+    {"id": "b2", "label": "第 2 盒", "sub": "每 3 天", "row": 0, "col": 2},
+    {"id": "b3", "label": "第 3 盒", "sub": "每 5 天", "focal": true, "row": 0, "col": 3}
+  ],
+  "edges": [
+    ["s", "b1", "新卡"],
+    ["b1", "b2", "答對", "primary"],
+    ["b2", "b3", "答對", "primary"],
+    ["b1", "b1", "答錯"],
+    ["b2", "b1", "答錯"],
+    ["b3", "b1", "答錯"],
+    ["b3", "b3", "答對"]
+  ]
+}

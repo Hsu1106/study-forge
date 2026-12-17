@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant" data-register="paper">
+<head>
+<title>很熟，不等於記得牢</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+.sched { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+.sched button { font: inherit; font-size: var(--t-small); padding: var(--s-1) var(--s-3); border: 1px solid var(--border-bright); border-radius: var(--r-1); background: var(--bg); color: var(--text); cursor: pointer; }
+.sched button[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent); }
+.curve { fill: none; stroke: var(--text-dim); stroke-width: 1.5; opacity: .45; transition: opacity var(--med) var(--ease); }
+.curve.is-on { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.tick { stroke: var(--accent); stroke-width: 2; }
+.exam { stroke: var(--risk); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.later { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 2 4; }
+.bar-a { fill: var(--text-dim); }
+.bar-b { fill: var(--accent); }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-3); }
+.readout div { border-top: 1px solid var(--border-bright); padding-top: var(--s-2); }
+.readout .val { font-size: var(--t-h2); font-variant-numeric: tabular-nums; }
+.rule { font-size: var(--t-h3); line-height: 1.5; }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">第 1 課 · O1</p>
+    <h1>翻書時「很熟」，不等於三個月後還記得</h1>
+    <p class="lead">讀完這頁，你能說清楚<b>為什麼重看會讓你覺得會了、卻記不久</b>，也能預測考前一週狂看會發生什麼事。</p>
+    <p class="meta">小陳的多益單字計畫 · 資料：Wikipedia S2、S4 · 約 4 分鐘</p>
+  </header>
+
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 720 300" aria-label="立刻考時重看組比較高；一週後再考時，自己考自己的那組比較高。">
+      <text class="ve-tag" x="170" y="34">練習完立刻考</text>
+      <text class="ve-tag" x="530" y="34">隔一段時間再考</text>
+      <path class="ve-axis" d="M60 250H300M420 250H660"/>
+      <rect class="bar-a" x="100" y="80" width="70" height="170"/>
+      <rect class="bar-b" x="190" y="120" width="70" height="130"/>
+      <rect class="bar-a" x="460" y="170" width="70" height="80"/>
+      <rect class="bar-b" x="550" y="110" width="70" height="140"/>
+      <text class="ve-axis-t" x="135" y="276">重看</text>
+      <text class="ve-axis-t" x="225" y="276">自己考</text>
+      <text class="ve-axis-t" x="495" y="276">重看</text>
+      <text class="ve-axis-t" x="585" y="276">自己考</text>
+      <text class="ve-tag" x="135" y="68">較高</text>
+      <text class="ve-tag key" x="585" y="98">較高</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>重看的人當下贏，自己考的人過一陣子反超。方向來自研究（S4 § Retrieval practice），長條高度只是示意。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">兩種強度</p>
+    <h2>「很熟」量的是提取強度，「記得牢」是儲存強度</h2>
+    <p>研究者把記憶分成兩個數字來量（S4）：</p>
+    <ul>
+      <li><b>提取強度</b>：現在想起來有多容易。重看完一定很高，所以你翻書時覺得「都很熟」。</li>
+      <li><b>儲存強度</b>：學得多牢、能撐多久。重看幾乎不會讓它變高；費力地自己想起來，才會讓它變高。</li>
+    </ul>
+    <p>你在診斷第 2 題說「翻書覺得很熟，就是記住了」。那份熟悉感是真的，但它量的是第一個數字，不是第二個。</p>
+  </section>
+
+  <figure id="curve">
+    <div class="sched" role="group" aria-label="複習排程">
+      <button type="button" data-k="none">不複習</button>
+      <button type="button" data-k="cram">考前一週狂看（7 次）</button>
+      <button type="button" data-k="spaced" aria-pressed="true">分散複習（也是 7 次）</button>
+    </div>
+    <div class="frame"><svg class="ve-svg" id="plot" viewBox="0 0 720 320" aria-label="同一個單字在三種排程下，記得的機率隨 150 天變化。">
+      <path class="ve-axis" d="M80 20V270H680"/>
+      <text class="ve-axis-t" x="44" y="26">100%</text>
+      <text class="ve-axis-t" x="44" y="148">50%</text>
+      <text class="ve-axis-t" x="44" y="272">0%</text>
+      <text class="ve-axis-t" x="80" y="294">第 0 天</text>
+      <text class="ve-axis-t" x="660" y="294">第 150 天</text>
+      <path class="exam" d="M440 20V270"/>
+      <text class="ve-tag risk" x="440" y="14">考試（第 90 天）</text>
+      <path class="later" d="M680 20V270"/>
+      <g id="curves"></g>
+      <g id="ticks"></g>
+    </svg></div>
+    <div class="readout" aria-live="polite">
+      <div><span class="ve-label">考試那天還記得</span><br><span class="val" id="r90">–</span></div>
+      <div><span class="ve-label">考完兩個月後</span><br><span class="val" id="r150">–</span></div>
+      <div><span class="ve-label">複習次數</span><br><span class="val" id="n">–</span></div>
+    </div>
+    <figcaption><span class="fig-n"></span>次數一樣多，分散的在考試那天和考完之後都還在高處；狂看的考試那天差不多，之後很快掉下去。</figcaption>
+    <details>
+      <summary>這張圖怎麼算的（示意模型）</summary>
+      <p>用 S2 § Equations 的簡化遺忘模型 R = e<sup>−t/S</sup>：R 是記得的機率，t 是距離上次複習的天數，S 是穩定度。一開始 S = 2 天。每次複習把 R 拉回 100%，並把 S 乘上 1 + 4 × (1 − 複習當下的 R)：快忘掉時才複習，S 長得比較多（S4「費力但成功的提取記得更牢」）。S2 也提醒，這種簡單公式跟真實資料對得不太好，所以數字只用來比較排程，不是預測你的分數。</p>
+      <p>排程：狂看 = 第 83–89 天每天一次；分散 = 第 1、3、7、14、30、60、85 天。第 85 天那次對應 S2 的「在距離要用到的時間 10–20% 處複習」。</p>
+    </details>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">記住這一句</p>
+    <h2>熟悉感是當下的感覺，不是存款</h2>
+    <p class="rule">重看讓你<b>現在</b>想得起來；自己想起來，才讓你<b>以後</b>想得起來。</p>
+    <p>Ebbinghaus 發現每複習一次，遺忘曲線就變平一點（S2）。但上面的圖顯示，同樣 7 次，擠在一週裡，大部分都花在「本來就還記得」的時候，變平得很少。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">自我檢查</p>
+    <h2>先自己想，再打開答案</h2>
+    <p>你的同學說：「我每天睡前把今天的 50 個單字重看一遍，看完都覺得很熟，所以我的方法沒問題。」用這一課的兩個詞，指出他判斷錯在哪裡。</p>
+    <details>
+      <summary>答案</summary>
+      <p>他用「看完很熟」來判斷，但那是提取強度：剛看完一定高。他的方法有沒有用，要看儲存強度，也就是隔幾天、不看書時還想不想得起來。要知道答案，得蓋住中文自己考，而且隔一段時間再考。</p>
+    </details>
+  </section>
+
+  <section>
+    <p class="ve-label caps">下一步</p>
+    <p>最值得讀的一段：Wikipedia〈Testing effect〉的 <a href="https://en.wikipedia.org/wiki/Testing_effect#Retrieval_practice">Retrieval practice</a> 一節，大約 3 分鐘。名詞對照在 <code>reference/GLOSSARY.md</code>。</p>
+    <p>有任何一句看不懂，直接問我。</p>
+  </section>
+
+  <section class="sources" aria-label="資料來源">
+    <p class="ve-label caps">資料來源</p>
+    <p>S2 <a href="https://en.wikipedia.org/wiki/Forgetting_curve">Forgetting curve</a>（rev 1384519708）· S4 <a href="https://en.wikipedia.org/wiki/Testing_effect">Testing effect</a>（rev 1386002470）· Wikipedia，CC BY-SA 4.0</p>
+  </section>
+</main>
+<script>
+(() => {
+  const plans = {
+    none: [],
+    cram: [83, 84, 85, 86, 87, 88, 89],
+    spaced: [1, 3, 7, 14, 30, 60, 85]
+  };
+  const model = (reviews) => {
+    let S = 2, last = 0, pts = [], k = 0;
+    const r = (t) => Math.exp(-(t - last) / S);
+    for (let t = 0; t <= 150; t += 0.5) {
+      if (k < reviews.length && t >= reviews[k]) {
+        S = S * (1 + 4 * (1 - r(t)));
+        last = t;
+        k++;
+      }
+      pts.push([t, r(t)]);
+    }
+    const at = (d) => pts.find((p) => p[0] >= d)[1];
+    return { pts, r90: at(90), r150: at(150) };
+  };
+  const X = (t) => 80 + (t / 150) * 600;
+  const Y = (r) => 270 - r * 250;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const curves = document.getElementById("curves");
+  const ticks = document.getElementById("ticks");
+  const out = {};
+  for (const [key, reviews] of Object.entries(plans)) {
+    const m = model(reviews);
+    out[key] = m;
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("class", "curve");
+    p.setAttribute("data-k", key);
+    p.setAttribute("d", m.pts.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1)).join(""));
+    curves.appendChild(p);
+  }
+  const pct = (v) => Math.round(v * 100) + "%";
+  const show = (key) => {
+    document.querySelectorAll(".sched button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === key)));
+    curves.querySelectorAll(".curve").forEach((c) => c.classList.toggle("is-on", c.dataset.k === key));
+    ticks.replaceChildren(...plans[key].map((d) => {
+      const l = document.createElementNS(svgNS, "path");
+      l.setAttribute("class", "tick");
+      l.setAttribute("d", `M${X(d).toFixed(1)} 270V280`);
+      return l;
+    }));
+    document.getElementById("r90").textContent = pct(out[key].r90);
+    document.getElementById("r150").textContent = pct(out[key].r150);
+    document.getElementById("n").textContent = plans[key].length + " 次";
+  };
+  document.querySelectorAll(".sched button").forEach((b) => b.addEventListener("click", () => show(b.dataset.k)));
+  show("spaced");
+})();
+</script>
+</body>
+</html>
